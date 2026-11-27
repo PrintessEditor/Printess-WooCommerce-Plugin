@@ -12,6 +12,14 @@ storefront options done; all uncommitted on `main`; this shop stores `legacy`).
 
 ### Start here next session
 
+**2026-11-27 (prompt 182): 2.0.0-beta.1 is released on wordpress.org.** SVN r3829182 (trunk, built
+from git `70aa72a` with `.distignore` applied) and r3829183 (`tags/2.0.0-beta.1`, copied from trunk).
+Stable tag 2.0.0-beta.1, so every shop on PHP 8.1+ is offered the update; v1 shops keep the legacy
+engine. Rollback: `tags/1.6.98` (identical to the previous trunk apart from line endings). The
+`.pot` was still hand-edited, not regenerated. `composer.json`/`composer.lock` (dev-only) ship
+because `.distignore` does not exclude them. Release routine: back up old trunk as a tag, commit
+trunk, tag the new version right away.
+
 **2026-11-26 (prompts 168–169):** in legacy mode the Printess menu's first entry is now "Settings"
 (it repeated "Printess"; added from `Engine_Page`, v1 untouched). **W140:** "Build product options
 from the template…" no longer opens while the product has unsaved changes; it says to save first

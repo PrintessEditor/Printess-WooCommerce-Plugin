@@ -2564,3 +2564,20 @@ product). The preview shows each price and warns when variations would get none.
 **Response.** `panel.php`: Template, SlimUi, Form fields, Merge templates, Production, After adding
 to the cart, Photobook, Pricing and page count. Markup moved unchanged. `cart-redirect-test` 29,
 `circulation-test` 53, `editor-theme-test` 18, `step04-test` 74, `step04-admin` 32.
+
+## Prompt 182 — 2026-11-27 — Release to wordpress.org
+
+> ok, can you push it to the WordPress store? Ths svn is located here: /home/printess/code/shopIntegrations/Printess-WooCommerce-Plugin (Subversion)/printess-editor
+>
+> Please push it into the trunk, but before create a copy of the current trunk into the tags folder with the correct version so that customers casn switch back to the last version in case of problems
+
+> and please use the most recent sources with all the changes
+
+> oh i forgot, always when pushing a new version to trunk i also create the tag already for the new version so that i do not forget it later
+
+**Response.** The backup already existed: `tags/1.6.98` was copied from trunk at the 1.6.98 release
+(r3732012) and matches it apart from `svn:eol-style` line endings. Asked about the Stable tag (a
+missing tag makes wordpress.org serve trunk to every shop); the merchant chose to release to all
+shops. Trunk synced from the clean git tree (`70aa72a`) with `.distignore` applied: r3829182. Then
+`tags/2.0.0-beta.1` copied from trunk: r3829183, verified equal to the build.
+
