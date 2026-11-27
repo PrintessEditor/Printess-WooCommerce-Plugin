@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <ruleset name="Printess Editor">
-	<description>WordPress coding standards for Printess Editor. legacy/ is version 1, kept behaviour-identical (tools/harness/legacy pins it), so findings there are fixed only where the fix cannot change behaviour.</description>
+	<description>WordPress and WooCommerce coding standards for Printess Editor. includes/ (except includes/js/) and uninstall.php are the version 2 engine and the bootstrap's engine switch, held to the full standard. legacy/ is version 1, kept behaviour-identical (tools/harness/legacy pins it), so findings there are fixed only where the fix cannot change behaviour.</description>
 
 	<file>.</file>
 
@@ -102,6 +102,9 @@
 			<property name="custom_capabilities" type="array">
 				<element value="manage_woocommerce"/>
 				<element value="edit_shop_orders"/>
+				<element value="read_shop_order"/>
+				<element value="edit_products"/>
+				<element value="edit_product"/>
 			</property>
 		</properties>
 	</rule>

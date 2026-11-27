@@ -1,0 +1,14 @@
+# Everything here is development material and is excluded from the distributed plugin.
+# js-src/ is not: wordpress.org asks that the sources of built scripts ship with the plugin.
+.distignore
+.git
+.github
+.gitignore
+.vscode
+docs
+node_modules
+phpcs.xml
+tests
+*.map
+vendor/
+js-src/dist/

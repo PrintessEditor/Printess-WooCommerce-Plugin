@@ -3,8 +3,8 @@ Contributors: printess
 Tags: personalization, customizer, configurator, web2print, photo books
 Requires at least: 5.9
 Tested up to: 7.1
-WC Tested up to: 11.1.2
-Stable tag: 1.7.0
+WC Tested up to: 11.2.2
+Stable tag: 2.0.0-beta.1
 Requires PHP: 8.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
@@ -14,16 +14,168 @@ Personalize anything! Friendship mugs, t-shirts, greeting cards. Limitless possi
 == Description ==
 
 The Printess Editor makes creating personalized templates fast and easy.
-It comes with its own layout editor and the fronted for your customers to customize the various options.
-Sell photo mugs, t-shirts or other personalized content within minutes.
+It comes with its own layout editor and the frontend for your customers to customize the various options.
+Sell photo mugs, t-shirts, photo books or other personalized content within minutes.
+
+Shoppers personalize a product right on the product page. Their design travels with the cart line
+through checkout to the order, and paid orders are sent to Printess for production automatically.
 
 Head over to https://printess.com , register your account for free and start selling.
+
+= Two engines in one plugin =
+
+From version 2.0 the plugin carries two engines, and exactly one of them runs in your shop:
+
+* **Version 1** is the integration shops have used until now. It is kept unchanged, so a shop that
+  updates keeps working exactly as before.
+* **Version 2** is a complete rewrite with better theme support, more settings and pickers that
+  read your Printess account. It needs WordPress 6.5 and WooCommerce 9.0 or newer.
+
+Shops that already used version 1 stay on version 1 after the update. A fresh installation that
+meets version 2's requirements starts on version 2. You choose the engine under
+**Printess → Engine**. That screen lists what a switch changes for your shop and compares your
+version 1 and version 2 settings, so you can take them over before you switch. Switching back is
+possible at any time.
+
+= Version 2 highlights =
+
+* Personalize on the product page, with the design shown in the cart, mini-cart, checkout, order
+  and order emails.
+* Classic themes, block themes and page builders are all supported, including the WooCommerce
+  Cart, Checkout and Mini-Cart blocks. The design reaches the cart through the theme's own form,
+  the Store API or a direct request, and a theme compatibility report shows which your shop uses.
+* Customers can edit a design from the cart, save designs to their account and continue them later,
+  and reorder personalized lines from past orders. An optional reminder asks them to save.
+* Back-office pickers read your real Printess account: templates, editor themes and languages,
+  print settings, photobook themes, impositions, dropshipping product definitions, layout snippets
+  and template form fields.
+* Variants: WooCommerce attributes and template form fields stay in sync both ways, with a
+  separate template or merge templates per variation and the page count of photo books per variant.
+* Pricing: surcharges from form fields, prices per item, circulation (prints per table row) and the
+  record count of a data table as the quantity.
+* Preset form fields from the customer's account, their addresses and Advanced Custom Fields,
+  including images imported from URLs.
+* Production on payment or after approval, with status checks, print file downloads and the
+  merchant's own editor for an ordered design. Order data (order number, line, quantity, SKU,
+  addresses) is written into template form fields at the time of production.
+* Dropshipping, including producing a line again.
+* Tracking events in the browser for analytics.
+* High Performance Order Storage (HPOS), WPML and Polylang compatible.
+
+== External services ==
+
+This plugin is an interface to the Printess service, a cloud-based web-to-print and personalization
+platform operated by Printess GmbH & Co. KG, Gutzmannstraße 26, 15755 Teupitz, Germany. A Printess
+account is required to use this plugin. Both engines use the same service in the same way.
+
+The personalization editor itself is not contained in this plugin. It is loaded from Printess
+servers when a customer opens a personalizable product, and design rendering, image processing and
+the generation of print-ready production files take place on Printess servers.
+
+= Domains contacted =
+
+* editor.printess.com - loaded in the customer's browser when the editor is opened, and delivers the
+  editor application itself (JavaScript, CSS, fonts and template resources). The domain can be
+  changed in the Printess settings.
+* api.printess.com - the Printess API. It is used to store and manage saved designs and to send
+  placed orders to production. Version 2 also uses it to read your Printess account from the
+  WordPress admin, so that the settings screens can offer your real templates, print settings,
+  themes, dropshipping products and snippets instead of free-text fields. The domain can be changed
+  in the Printess settings.
+
+Printess also hosts the design preview thumbnails that are displayed in the cart, in the customer's
+saved designs and in the order views. These images are loaded by the browser directly from the URL
+that Printess returns for each design.
+
+Printess sends production and shipping status callbacks back to your shop, at REST endpoints that
+this plugin registers under /wp-json/printess/v1/ and /wp-json/printess/v2/. Your shop URL is passed
+to Printess when a production job is started.
+
+In version 2 the browser never contacts the Printess API for back-office data. The settings screens
+call this plugin's own REST endpoints, which forward the request from your server, so your Printess
+service token stays on the server and is never rendered into a page.
+
+= When the plugin connects =
+
+* No connection to Printess is made when the plugin is installed or activated.
+* Nothing is sent to Printess before you have entered your Printess tokens.
+* In the WordPress admin, Printess is contacted when you open a Printess settings screen or the
+  Printess tab of a product, and when you test the connection.
+* On the storefront, the editor is loaded only for products that have a Printess template assigned,
+  and only into the customer's browser. Shop pages without Printess products do not contact Printess.
+* When an order is placed or approved, the ordered designs are sent to Printess for production.
+* Certificates are always verified. There is no debug setting that turns this off.
+
+= Data sent to Printess =
+
+* For the settings screens: your Printess service token and the query for whatever is being listed,
+  for example a template name when the form fields of that template are read. This concerns your own
+  Printess account; no shop, order or customer data is sent with these requests.
+* When a customer opens the editor: your Printess shop token, the name of the template to
+  personalize, the editor appearance settings (theme, language and thumbnail size) and any preset
+  form field values you configured, which can include the customer's name and address.
+* While personalizing: the design itself, including all texts and the images the customer uploads,
+  is stored at Printess by the editor and identified by a save token. Your shop stores that save
+  token and a thumbnail URL with the cart line and the order.
+* When a design is saved to a customer account: the save token, the design name and a thumbnail URL,
+  together with an identifier for the customer.
+* When an order is produced: the save token, the number of copies, the print and output settings,
+  your shop URL and a callback URL of your shop, together with order data that is written into
+  template form fields for production - order id, line item id, quantity, SKU, product name, and the
+  billing and shipping address of the order.
+* For dropshipping orders: the delivery address is additionally stored at Printess so that the
+  dropship partner can ship the item. This includes the customer's e-mail address, the selected
+  shipping method and the customer's order note.
+
+Printess Terms of Service: https://www.printess.com/legal/Printess_AGB_EN.html
+Printess Privacy Policy: https://www.printess.com/legal/PrivacyPolicy_EN.html
+
+As the shop operator, you are responsible for informing your customers in your own privacy policy
+that their data is processed by Printess.
+
+== Installation ==
+
+1. Upload the plugin to `/wp-content/plugins/` and activate it. WooCommerce must be active.
+2. Go to **Printess** in the admin menu and enter your service token and shop token from your
+   Printess account (https://account.printess.com).
+3. Check **Printess → Engine** to see which engine your shop runs, and switch if you want to.
+4. Open a product, go to its Printess settings and assign a template.
+
+Check https://www.printess.com/plugins/WoocommerceInstall.html for a step-by-step guide to your
+first product.
 
 == Frequently Asked Questions ==
 
 = How to get started? =
 
 Check https://www.printess.com/plugins/WoocommerceInstall.html for the installation process and your first product.
+
+= Which engine does my shop run? =
+
+**Printess → Engine** shows it. A shop that had Printess tokens or Printess products before the
+update runs version 1; a fresh installation runs version 2 if WordPress and WooCommerce are new
+enough, and version 1 otherwise.
+
+= Does updating change my shop? =
+
+No. A shop on version 1 keeps running version 1, with all its settings, products, saved designs and
+orders, until you switch on the Engine screen.
+
+= What happens to my orders and saved designs when I switch? =
+
+They are kept. Orders that are already in production keep reporting back whichever engine runs, and
+saved designs and personalized order lines from version 1 are shown and handled by version 2.
+
+= Can I switch back to version 1? =
+
+Yes, on the same screen, at any time. Version 2 never changes version 1's settings unless you copy
+them over yourself. If the admin itself no longer loads, add
+`define( 'PRINTESS_ENGINE', 'legacy' );` to `wp-config.php`.
+
+= I installed the Printess Editor V2 beta. Do I still need it? =
+
+No. This plugin contains version 2. While both are installed, only this plugin runs, and the beta
+can be deactivated and deleted.
 
 = Where to get support? =
 
@@ -38,8 +190,21 @@ Only pay when your customers order something.
 
 Please check https://printess.com/pricing.html for more details.
 
+= Which open source components are used? =
+
+The Printess editor loaded from Printess servers uses third-party open source components. Their
+licences are listed at https://www.printess.com/kb.html#more/open-source.html
+
 == Screenshots ==
 
+
+== Copyright ==
+
+Printess Editor, Copyright (c) 2026 Printess GmbH & Co. KG
+Printess Editor is distributed under the terms of the MIT License.
+
+The Printess editor and the Printess service are proprietary software provided by Printess GmbH &
+Co. KG under the Printess Terms of Service linked above. They are not part of this plugin.
 
 == Changelog ==
 
@@ -128,7 +293,7 @@ Please check https://printess.com/pricing.html for more details.
   BillingProvinceCode
   BillingZip
 
-  = 1.6.1 =
+= 1.6.1 =
 * Fixed: Fixed some stylings in the last version that caused some issues with some themes.
 
 = 1.6.2 =
@@ -350,104 +515,105 @@ Please check https://printess.com/pricing.html for more details.
 = 1.6.67 =
  - Fixed error logging for failed template name retrieval, so that it is now called in case the template name could not be retrieved due to wrong data types
  
- = 1.6.68 =
+= 1.6.68 =
  - Fixed broken file include with wrong file path
 
- = 1.6.69 =
+= 1.6.69 =
  - Added basic tracking events to dom: "printess:editor_opened_new_design", "printess:editor_opened_save_token", "printess:editor_closed_without_add_to_cart","printess:design_saved","printess:add_to_cart_clicked" are now sent to DOM via window.dispatchEvent and can be received using document.addEventListener
 
- = 1.6.70 =
+= 1.6.70 =
  - Changed save token live time extension from old deprecated api call to newer api's  (internal technical change).
  - Fixed user id forwarding to use strings instead of numbers (internal technical change).
 
- = 1.6.71 =
+= 1.6.71 =
  - Added confirmation message before deletion of saved designs
  - Added WooCommerce logging for saving / replacing / deletion of saved designs
  - Added option to disable auto import of image urls inside form field values
 
- = 1.6.72 =
+= 1.6.72 =
  - Added save token to error message in case saving failed on network / server level.
 
- = 1.6.73 =
+= 1.6.73 =
  - Added support for using data table record count as product quantity (quantity selector must be hidden [not removed!] from product page and hidden / removed from shopping basket)
 
- = 1.6.74 =
+= 1.6.74 =
  - Added additional basket item property printess_hide_quantity for products that have use record count as quantity activated.
 
 = 1.6.75 =
  - Fixed bug in save dialog that triggered a considerable amount of add design calls on WooCommerce in case the user pressed enter inside the save dialog instead of clicking on the save button. This could result in older versions being saved and double entries inside the list of saved designs on the user account page.
 
- = 1.6.76 =
+= 1.6.76 =
  - Added error message when clicking on save in case ther current product page does not have a valid variant set (e.g. if there are issues with price relevant form fields)
  - Fixed pager inside the customer view of saved designs so that the next page button is also displayed if the current dispalyed page is larger than 1
 
- = 1.6.77 =
+= 1.6.77 =
  - Added some debug code to test invalid page counts when saving designs on buyer side.
 
-  = 1.6.78 =
+= 1.6.78 =
  - Extended debug code to test invalid page counts when saving designs on buyer side.
 
- = 1.6.79 =
+= 1.6.79 =
  - Extended debug code to test invalid page counts when saving designs on buyer side.
 
-  = 1.6.80 =
+= 1.6.80 =
  - Extended debug code to test invalid page counts when saving designs on buyer side.
 
-  = 1.6.81 =
+= 1.6.81 =
  - Now when saving and invalid product variant options are selected, an error will appear that the current state can not ber saved due to errors
 
-  = 1.6.82 =
+= 1.6.82 =
  - Fixed bug where the product option "Record count is quantity" could not be deactivated after beeing activated.
 
-   = 1.6.83 =
+= 1.6.83 =
  - Added retry logic for saved designs that where not stored on WooCOmmerce server in case of network connection issues etc.
 
- = 1.6.84 =
+= 1.6.84 =
  - Customer Billing details that can be forwarded automatically to the editor uppon opening are now also pushed in under the Customer prefix e.g.: CustomerFirstname, CustomerAddress1
  - Fixed WooCommerce Warnings on product page regarding deprecated address retrieval 
 
- = 1.6.85 =
+= 1.6.85 =
  - Customer Billing details that can be forwarded automatically to the editor uppon opening are now also pushed in under the _Customer prefix e.g.: _CustomerFirstname, _CustomerAddress1
 
- = 1.6.86 =
+= 1.6.86 =
  - Renamed _Customer prefix to "Client"
 
- = 1.6.87 =
+= 1.6.87 =
  - Made plugin Wordpress 7 compatible
 
-  = 1.6.89 =
+= 1.6.89 =
  - Editing of order line items is now using the PanelUi as editor.
 
-  = 1.6.90 =
+= 1.6.90 =
  - Fixed missing forwarding of max basket thumbnail width / height to Printess PanelUi
 
-  = 1.6.91 =
+= 1.6.91 =
  - Fixed issues with stored save token life time on saved designs that have not been updated correctly on all save token updates.
 
-  = 1.6.92 =
+= 1.6.92 =
  - Fixed issues with saved designs where the life time of an ordered saved design was updated inside the database but the original underlying save token was not extended.
 
-  = 1.6.93 =
+= 1.6.93 =
  - Added error handling around getting drop ship info to prevent breaking the product page.
 
- = 1.6.94 =
+= 1.6.94 =
  - Fixed silently swallowed error messages.
 
- = 1.6.95 =
+= 1.6.95 =
  - Fixed inconsistent version metadata that stopped WordPress from offering the latest update.
  - Removed the WooCommerce.com marketplace header, which caused misleading "connect your store" notices on the plugins screen.
 
- = 1.6.96 =
+= 1.6.96 =
  - Declared WooCommerce as a required plugin (WordPress 6.5+), so the plugin can only be activated while WooCommerce is active.
 
- = 1.6.97 =
+= 1.6.97 =
  - Fixed a PHP warning ("Trying to access array offset on null") logged when saving a variable product whose variations have no merge template ticked.
 
- = 1.6.98 =
+= 1.6.98 =
  - Fixed a blank page when approving an order line, checking its production status or saving an edited one: a failing Printess request (network error, expired service token, deleted product) threw an uncaught exception.
  - Added: such failures are now written to the WooCommerce log under "printess-editor", added as an order note, and shown as an error notice on the order screen, instead of breaking the page.
  - Fixed: a Printess failure while an order moves to processing can no longer break that status change.
- = 1.7.0 =
+
+= 1.7.0 =
  - Changed: the plugin's code was reorganised into a "legacy" folder and brought to the WordPress coding standards. Settings, products, orders, saved designs and the storefront work exactly as before.
  - Changed: the plugin's JavaScript and CSS files now carry the plugin version, so browsers load the new files after an update instead of a cached copy.
  - Added: saved designs that expired more than 30 days ago are now deleted once a week (WooCommerce → Status → Scheduled Actions, "printess-editor"). On a shop with many old saved designs, the first run removes all of the expired ones at once.
@@ -463,7 +629,22 @@ Please check https://printess.com/pricing.html for more details.
  - Fixed: after a design in the cart was edited and added again, removing a cart line could break the cart and mini-cart blocks with an error message ("Unexpected token"). The note "This item was edited. Consider removing it from your cart." is now shown as a normal cart detail on the original line, in the classic cart as well as the cart and mini-cart blocks.
  - Removed: code that nothing used.
 
+= 2.0.0-beta.1 =
+ - Added: the plugin now carries two engines. Version 1 is the integration shops have used until now, unchanged; version 2 is a complete rewrite. Shops that used version 1 stay on it after the update; fresh installations start on version 2 (WordPress 6.5 and WooCommerce 9.0 or newer).
+ - Added: Printess → Engine shows which engine runs, lists what a switch to version 2 changes for the shop, compares the settings of both engines and copies them over in either direction, with a backup. `define( 'PRINTESS_ENGINE', 'legacy' );` in wp-config.php pins an engine.
+ - Added (version 2): classic themes, block themes and page builders, including the Cart, Checkout and Mini-Cart blocks; the design reaches the cart through the theme's form, the Store API or a direct request, and a theme compatibility report shows which one the shop uses.
+ - Added (version 2): settings screens for connection, editor, production and storefront, with pickers that read the Printess account (templates, editor themes and languages, print settings, photobook themes, impositions, dropshipping product definitions, layout snippets, form fields).
+ - Added (version 2): variants and form fields kept in sync both ways, templates and merge templates per variation, photo book page counts per variant, SlimUi per product.
+ - Added (version 2): pricing from form fields, prices per item, circulation (prints per table row) and the record count of a data table as the quantity.
+ - Added (version 2): edit from the cart, saved designs with a save reminder, reorder from past orders, preset form fields from the customer's account and Advanced Custom Fields, image import from URLs, tracking events in the browser.
+ - Added (version 2): production on payment or after approval, status checks, print file downloads, the merchant's editor for an ordered design, dropshipping and producing a line again.
+ - Added: orders sent to production by either engine keep reporting back after a switch, and version 1's saved designs and order lines are shown and handled by version 2.
+ - Changed: WooCommerce tested up to 11.2.
+
 == Upgrade Notice ==
 
 = 1.7.0 =
 Internal restructuring with no change in behaviour. New: a weekly job deletes saved designs that expired more than 30 days ago.
+
+= 2.0.0-beta.1 =
+Beta of version 2.0. Shops that used version 1 keep running it after the update, unchanged. Version 2 is opt-in under Printess → Engine, and switching back is possible at any time.

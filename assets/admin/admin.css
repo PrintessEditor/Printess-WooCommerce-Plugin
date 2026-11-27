@@ -1,0 +1,1174 @@
+/**
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2026 Printess GmbH & Co. KG
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ *
+ * Modification is permitted under the terms above. Printess GmbH & Co. KG
+ * supports only the official releases of this plugin and does not provide
+ * support for modified copies.
+ */
+
+/**
+ * Printess Editor V2 — back office styles.
+ *
+ * Two things live here: the <printess-select> control, and the card layout the
+ * settings screens and the product tab are built from. Both follow the WordPress
+ * admin design language rather than inventing one, because merchants read these
+ * screens in the middle of the rest of wp-admin.
+ *
+ * @package PrintessEditorV2
+ */
+
+.printess-admin {
+	--printess-gap: 20px;
+	--printess-radius: 4px;
+	--printess-border: #dcdcde;
+	--printess-muted: #646970;
+	--printess-accent: #2271b1;
+
+	max-width: 1180px;
+}
+
+/* ------------------------------------------------------------------ layout */
+
+.printess-cards {
+	display: grid;
+	gap: var(--printess-gap);
+	grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+	align-items: start;
+}
+
+.printess-card {
+	background: #fff;
+	border: 1px solid var(--printess-border);
+	border-radius: var(--printess-radius);
+	padding: 20px 22px 6px;
+}
+
+.printess-card--wide {
+	grid-column: 1 / -1;
+}
+
+.printess-card__title {
+	margin: 0 0 4px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.printess-card__intro {
+	margin: 0 0 18px;
+	color: var(--printess-muted);
+	font-size: 13px;
+	max-width: 62ch;
+}
+
+.printess-field {
+	margin: 0 0 18px;
+}
+
+.printess-field__label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+.printess-field__help {
+	margin: 6px 0 0;
+	color: var(--printess-muted);
+	font-size: 12px;
+	max-width: 62ch;
+}
+
+.printess-field input[type="text"],
+.printess-field input[type="password"],
+.printess-field input[type="number"] {
+	width: 100%;
+	max-width: 460px;
+}
+
+.printess-field--inline {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+
+/* Two settings that only make sense together, shown as one row. */
+.printess-field-pair {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.printess-field-pair .printess-field {
+	flex: 1 1 180px;
+}
+
+.printess-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: var(--printess-muted);
+}
+
+.printess-status--ok {
+	background: #edfaef;
+	color: #135e1e;
+}
+
+.printess-status--warn {
+	background: #fcf3e3;
+	color: #8a5700;
+}
+
+.printess-status--error {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* ---------------------------------------------------------- printess-select */
+
+printess-select {
+	position: relative;
+	display: block;
+	max-width: 460px;
+}
+
+printess-select[hidden] {
+	display: none;
+}
+
+/*
+ * The closed control is sized like WordPress's own selects and text inputs (`forms.css`: 40px
+ * minimum height, 14px text, 12px side padding, a #949494 border), so a picker standing next to
+ * a native select in the same row lines up with it instead of being a few pixels shorter.
+ */
+.printess-select__button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 40px;
+	padding: 4px 30px 4px 12px;
+	font-size: 14px;
+	line-height: 1.4;
+	text-align: left;
+	background: #fff no-repeat right 8px center;
+	background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23646970' d='M1.4 0 6 4.6 10.6 0 12 1.4 6 7.4 0 1.4z'/%3E%3C/svg%3E");
+	border: 1px solid #949494;
+	border-radius: var(--printess-radius);
+	cursor: pointer;
+	color: #1e1e1e;
+}
+
+.printess-select__button:disabled {
+	background-color: #f6f7f7;
+	cursor: default;
+	color: var(--printess-muted);
+}
+
+printess-select.is-open .printess-select__button,
+.printess-select__button:focus {
+	border-color: var(--printess-accent);
+	box-shadow: 0 0 0 1px var(--printess-accent);
+	outline: 2px solid transparent;
+}
+
+.printess-select__label {
+	flex: 1 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.printess-select__label.is-placeholder {
+	color: var(--printess-muted);
+}
+
+/* A stored value whose option is missing from the account list — usually a
+   template that was renamed or deleted in Printess. Worth showing, worth flagging. */
+.printess-select__label.is-unknown {
+	font-style: italic;
+}
+
+.printess-select__thumb {
+	width: 24px;
+	height: 24px;
+	flex: 0 0 auto;
+	object-fit: contain;
+	border-radius: 2px;
+	background: #f6f7f7;
+}
+
+.printess-select__panel {
+	position: absolute;
+	z-index: 100;
+	inset-inline: 0;
+	top: calc(100% + 4px);
+	background: #fff;
+	border: 1px solid var(--printess-border);
+	border-radius: var(--printess-radius);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+	padding: 8px;
+}
+
+/* The search field belongs to the panel, not to the page: it appears only while
+   the list is open, so it can never be mistaken for a filter over the whole screen. */
+.printess-select__search {
+	width: 100%;
+	margin: 0 0 8px;
+}
+
+/* Opened upwards, when the space below is cut off (see place() in printess-select.js). */
+.printess-select.is-above .printess-select__panel {
+	top: auto;
+	bottom: calc(100% + 4px);
+}
+
+.printess-select__list {
+	max-height: 320px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.printess-select__list[data-layout="grid"] {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+	gap: 8px;
+	max-height: 380px;
+}
+
+.printess-select__group {
+	padding: 10px 8px 4px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--printess-muted);
+}
+
+.printess-select__list[data-layout="grid"] .printess-select__group {
+	grid-column: 1 / -1;
+}
+
+.printess-select__option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 7px 8px;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.printess-select__option:hover,
+.printess-select__option.is-active {
+	background: #f0f6fc;
+}
+
+.printess-select__option[aria-selected="true"] {
+	box-shadow: inset 2px 0 0 var(--printess-accent);
+	font-weight: 600;
+}
+
+.printess-select__option.is-empty-choice {
+	color: var(--printess-muted);
+	font-style: italic;
+}
+
+/*
+ * The typed term offered as a value of its own. It sits apart from the catalogue rows
+ * because it is not a template the account has — it is the merchant's own word for one.
+ */
+.printess-select__option.is-custom-choice {
+	border-bottom: 1px solid var(--printess-border);
+	font-style: italic;
+}
+
+.printess-select__list[data-layout="grid"] .printess-select__option.is-custom-choice {
+	grid-column: 1 / -1;
+	flex-direction: row;
+	align-items: center;
+	text-align: left;
+}
+
+.printess-select__list[data-layout="grid"] .printess-select__option {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	text-align: center;
+	border: 1px solid var(--printess-border);
+	padding: 8px;
+}
+
+.printess-select__list[data-layout="grid"] .printess-select__thumb {
+	width: 100%;
+	height: 84px;
+}
+
+.printess-select__option-body {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.printess-select__option-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.printess-select__option-description {
+	font-size: 12px;
+	color: var(--printess-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.printess-select__status {
+	margin: 8px 2px 2px;
+	font-size: 12px;
+	color: var(--printess-muted);
+}
+
+.printess-select__status.is-error {
+	color: #8a2424;
+}
+
+@media screen and (max-width: 782px) {
+	.printess-cards {
+		grid-template-columns: 1fr;
+	}
+
+	printess-select,
+	.printess-field input[type="text"],
+	.printess-field input[type="password"] {
+		max-width: none;
+	}
+}
+
+/* ------------------------------------------------ product screen panel */
+
+/*
+ * WooCommerce's options panel styles assume its own label-and-field rows, so the card
+ * layout has to opt out of the padding and float rules it applies to direct children.
+ */
+.printess-product-panel {
+	padding: 12px !important;
+}
+
+.printess-product-panel .printess-cards {
+	grid-template-columns: 1fr;
+}
+
+.printess-product-panel .printess-card {
+	float: none;
+	margin: 0;
+}
+
+.printess-product-panel .printess-field {
+	padding: 0;
+	line-height: 1.5;
+}
+
+/*
+ * WooCommerce builds its own label column with
+ * `.woocommerce_options_panel label { float: left; width: 150px; margin-left: -150px }`, and
+ * floats text inputs and selects at half width. Inside these cards that pulls every label
+ * 150px to the left, underneath the control beside it, where it cannot be read. Undone here
+ * for everything in the Printess panel, including the sync dialog it contains. Two classes,
+ * so it wins over WooCommerce's rule whichever stylesheet loads last.
+ */
+.printess-product-panel.woocommerce_options_panel label,
+.printess-product-panel.woocommerce_options_panel legend {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	line-height: 1.5;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-field__label {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-ff-row__cell .printess-field__label {
+	margin-bottom: 3px;
+}
+
+.printess-product-panel.woocommerce_options_panel input[type="text"],
+.printess-product-panel.woocommerce_options_panel input[type="search"],
+.printess-product-panel.woocommerce_options_panel select,
+.printess-product-panel.woocommerce_options_panel textarea {
+	float: none;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-ff-row__cell input[type="text"],
+.printess-product-panel.woocommerce_options_panel .printess-ff-row__cell select {
+	width: 100%;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-sync__toggle input[type="checkbox"] {
+	float: none;
+	margin: 0 4px 0 0;
+	vertical-align: middle;
+}
+
+/*
+ * The picker inside a variation row. The metabox is denser than the product panel, so the
+ * field loses the panel's spacing; nothing else changes, because it is the same control.
+ *
+ * The popup is absolutely positioned and would be cut off by a clipping ancestor. On the
+ * variations metabox there is none — WooCommerce sets `.wc-metabox.postbox` to
+ * `overflow: visible` — but that is worth knowing before this control is reused elsewhere.
+ */
+.printess-variation-field {
+	margin-bottom: 9px;
+}
+
+.printess-variation-field .printess-field {
+	margin: 0;
+}
+
+.printess-variation-field .printess-field__label {
+	margin-bottom: 3px;
+	font-weight: 600;
+}
+
+.printess-variation-field .printess-field__help {
+	margin-top: 4px;
+	font-size: 12px;
+}
+
+/* ------------------------------------------------- preselected form fields */
+
+/*
+ * One row per preset: field, source, variable, value, remove. A grid rather than a table so
+ * the variable column can disappear for a fixed row without the others jumping, and so the
+ * row can wrap onto two lines in a narrow product screen.
+ */
+.printess-ff-rows {
+	display: grid;
+	gap: 10px;
+	margin: 8px 0;
+
+	/* The product panel is far narrower than the window, so the row follows the panel. */
+	container-type: inline-size;
+}
+
+.printess-ff-row {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr) auto;
+	gap: 8px 12px;
+	align-items: start;
+	padding: 10px 12px;
+	border: 1px solid var(--printess-border);
+	border-radius: var(--printess-radius);
+	background: #fbfbfc;
+}
+
+.printess-ff-row__cell {
+	min-width: 0;
+}
+
+/* A row the last save refused, shown back in place (see the notice above the rows). */
+.printess-ff-row.is-refused {
+	border-color: #d63638;
+	background: #fcf0f1;
+}
+
+.printess-product-panel .printess-ff-refused {
+	margin: 8px 0;
+}
+
+.printess-ff-row__cell .printess-field__label {
+	display: block;
+	margin-bottom: 3px;
+	font-weight: 600;
+}
+
+.printess-ff-row__cell select,
+.printess-ff-row__cell input[type="text"] {
+	width: 100%;
+	max-width: none;
+}
+
+.printess-ff-row__cell[hidden] {
+	display: block;
+	visibility: hidden;
+}
+
+.printess-ff-row__remove {
+	color: #b32d2e;
+	padding-bottom: 6px;
+}
+
+.printess-ff-row__notes {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+.printess-ff-row__notes[hidden] {
+	display: none;
+}
+
+.printess-ff-sync {
+	margin: 4px 0 12px;
+	padding: 10px 12px;
+	border: 1px solid var(--printess-border);
+	border-radius: var(--printess-radius);
+}
+
+.printess-ff-sync p {
+	margin: 0 0 4px;
+}
+
+.printess-ff-sync__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin-bottom: 8px;
+}
+
+.printess-ff-sync__title {
+	margin: 0;
+	font-size: 13px;
+}
+
+.printess-ff-sync__stamp {
+	color: var(--printess-muted);
+	font-size: 12px;
+}
+
+/* One block per product option: the headline, then what is wrong with its values. */
+.printess-ff-check {
+	margin-bottom: 8px;
+}
+
+.printess-ff-check__details {
+	margin: 2px 0 0 18px;
+}
+
+.printess-ff-check__details .printess-status {
+	font-size: 12px;
+}
+
+@container (max-width: 820px) {
+	.printess-ff-row {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.printess-ff-row__cell[hidden] {
+		display: none;
+	}
+
+	.printess-ff-row__cell--remove {
+		grid-column: 1 / -1;
+		justify-self: end;
+	}
+}
+
+/* ------------------------------------------------------------ merge templates */
+
+/*
+ * One row per merge entry: mode, template or snippet, document, spread, remove. The snippet
+ * filters (tag, keyword) take a line of their own under the row, because they only narrow
+ * the snippet list and are never saved. The same rows sit in the product panel and in each
+ * variation, so nothing here depends on either container.
+ */
+.printess-mt-rows {
+	display: grid;
+	gap: 10px;
+	margin: 8px 0;
+	container-type: inline-size;
+}
+
+.printess-mt-row {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) 90px auto;
+	gap: 8px 12px;
+	align-items: start;
+	padding: 10px 12px;
+	border: 1px solid var(--printess-border, #dcdcde);
+	border-radius: var(--printess-radius, 4px);
+	background: #fbfbfc;
+}
+
+.printess-mt-row__cell {
+	min-width: 0;
+}
+
+.printess-mt-row__cell .printess-field__label {
+	display: block;
+	margin-bottom: 3px;
+	font-weight: 600;
+}
+
+.printess-mt-row__cell select,
+.printess-mt-row__cell input[type="text"],
+.printess-mt-row__cell input[type="number"] {
+	float: none;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.printess-mt-row__cell--filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	grid-column: 1 / -1;
+	order: 1;
+	padding-top: 8px;
+	border-top: 1px dashed var(--printess-border, #dcdcde);
+}
+
+.printess-mt-row__cell--filters[hidden] {
+	display: none;
+}
+
+.printess-mt-row__filter {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+
+.printess-mt-row__remove {
+	color: #b32d2e;
+	padding-bottom: 6px;
+}
+
+.printess-mt-row__notes {
+	grid-column: 1 / -1;
+	order: 2;
+	margin: 0;
+	color: #996800;
+}
+
+.printess-mt-row__notes[hidden] {
+	display: none;
+}
+
+.printess-variation-merge .printess-mt > p {
+	margin: 0;
+}
+
+@container (max-width: 720px) {
+	.printess-mt-row {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.printess-mt-row__cell--remove {
+		grid-column: 1 / -1;
+		justify-self: end;
+	}
+}
+
+/* ---------------------------------------------------------------- photobook */
+
+.printess-book-grid,
+.printess-box-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 10px 16px;
+	align-items: start;
+}
+
+.printess-book-field,
+.printess-box-field {
+	min-width: 0;
+}
+
+/* The theme on a line of its own, then the two ways to set a page count side by side. */
+.printess-book-row {
+	max-width: 420px;
+}
+
+.printess-book-pair,
+.printess-box-pair {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 14px 16px;
+	align-items: stretch;
+	margin-top: 14px;
+}
+
+.printess-book-pair > .printess-book-mode,
+.printess-box-pair > .printess-box {
+	margin-top: 0;
+}
+
+.printess-book-option[disabled],
+.printess-book-mode select:disabled {
+	opacity: 0.6;
+}
+
+.printess-book-field .printess-field__label,
+.printess-box-field .printess-field__label {
+	display: block;
+	margin-bottom: 3px;
+	font-weight: 600;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-book-field input,
+.printess-product-panel.woocommerce_options_panel .printess-book-field select,
+.printess-product-panel.woocommerce_options_panel .printess-box-field input,
+.printess-product-panel.woocommerce_options_panel .printess-box-field select {
+	float: none;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.printess-book-warning {
+	color: #996800;
+}
+
+.printess-book-mode,
+.printess-box {
+	margin-top: 14px;
+	padding: 10px 12px;
+	border: 1px solid var(--printess-border, #dcdcde);
+	border-radius: var(--printess-radius, 4px);
+	background: #fbfbfc;
+}
+
+.printess-box--narrow {
+	max-width: 520px;
+}
+
+.printess-box .printess-field {
+	margin: 0;
+}
+
+.printess-box__title {
+	margin: 0 0 8px;
+	font-weight: 600;
+}
+
+.printess-box .printess-field__help {
+	display: block;
+	margin: 8px 0 0;
+}
+
+/* WooCommerce indents every paragraph in a product data panel; inside a box they line up with the fields. */
+.printess-product-panel.woocommerce_options_panel .printess-box p,
+.printess-product-panel.woocommerce_options_panel .printess-book-mode p {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-box p.printess-box__title {
+	margin: 0 0 8px;
+	font-size: 13px;
+}
+
+.printess-book-switch {
+	display: block;
+	margin-bottom: 8px;
+}
+
+.printess-book-fields {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.printess-book-fields[disabled] {
+	opacity: 0.6;
+}
+
+.printess-product-panel .printess-book-refused {
+	margin: 8px 0;
+}
+
+/* ------------------------------------------------------------------ pricing */
+
+/*
+ * The Pricing card: the page fields in one row, then one block per rule, each with its
+ * conditions as rows and its charge underneath. Same visual language as the other row editors.
+ */
+.printess-pr-rule__charge {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: flex-start;
+}
+
+.printess-pr-rule__cell {
+	flex: 0 1 220px;
+	min-width: 0;
+}
+
+.printess-pr-rule__cell--label {
+	flex: 1 1 260px;
+}
+
+.printess-pr-rule__cell .printess-field__label,
+.printess-pr-condition__cell .printess-field__label {
+	display: block;
+	margin-bottom: 3px;
+	font-weight: 600;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-pr-rule__cell input,
+.printess-product-panel.woocommerce_options_panel .printess-pr-condition__cell input,
+.printess-product-panel.woocommerce_options_panel .printess-pr-condition__cell select {
+	float: none;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-pr-check input[type="checkbox"] {
+	float: none;
+	width: auto;
+	margin: 0 6px 0 0;
+	vertical-align: middle;
+}
+
+.printess-pr-rules {
+	display: grid;
+	gap: 10px;
+	margin: 8px 0;
+	container-type: inline-size;
+}
+
+.printess-pr-rule {
+	display: grid;
+	gap: 8px;
+	padding: 10px 12px;
+	border: 1px solid var(--printess-border, #dcdcde);
+	border-radius: var(--printess-radius, 4px);
+	background: #fbfbfc;
+}
+
+.printess-pr-rule__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.printess-pr-rule__title {
+	font-weight: 600;
+}
+
+.printess-pr-rule__add {
+	margin: 0;
+}
+
+.printess-pr-rule__charge {
+	padding-top: 8px;
+	border-top: 1px dashed var(--printess-border, #dcdcde);
+}
+
+.printess-pr-conditions {
+	display: grid;
+	gap: 8px;
+}
+
+.printess-pr-condition {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 3fr) auto;
+	gap: 8px 12px;
+	align-items: start;
+}
+
+.printess-pr-condition__cell {
+	min-width: 0;
+}
+
+.printess-pr-condition__notes {
+	grid-column: 1 / -1;
+	margin: 0;
+	color: #996800;
+}
+
+.printess-pr-condition__notes[hidden],
+.printess-pr-condition__cell [hidden] {
+	display: none;
+}
+
+.printess-pr-remove {
+	color: #b32d2e;
+	padding-bottom: 6px;
+}
+
+.printess-pr-condition__cell--remove {
+	padding-top: 24px;
+}
+
+@container (max-width: 720px) {
+	.printess-pr-condition {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.printess-pr-condition__cell--remove {
+		grid-column: 1 / -1;
+		justify-self: end;
+		padding-top: 0;
+	}
+}
+
+/* ------------------------------------------------------- template sync dialog */
+
+.printess-ff-subhead {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: center;
+	margin: 20px 0 0;
+	padding: 0 9px;
+}
+
+.printess-ff-subtitle {
+	margin: 0;
+	font-size: 13px;
+}
+
+.printess-ff-sync-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: center;
+}
+
+.printess-ff-sync-actions[hidden] {
+	display: none;
+}
+
+.printess-sync {
+	width: min(760px, calc(100vw - 32px));
+	max-height: calc(100vh - 64px);
+	overflow-y: auto;
+	padding: 0;
+	border: 1px solid var(--printess-border);
+	border-radius: var(--printess-radius);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.printess-sync::backdrop {
+	background: rgba(0, 0, 0, 0.4);
+}
+
+.printess-sync__inner {
+	padding: 20px 24px;
+}
+
+.printess-sync__title {
+	margin: 0 0 8px;
+	font-size: 18px;
+}
+
+.printess-sync__section h3 {
+	margin: 18px 0 6px;
+	font-size: 14px;
+}
+
+.printess-sync__choice,
+.printess-sync__option {
+	margin-bottom: 10px;
+	padding: 8px 10px;
+	border: 1px solid var(--printess-border);
+	border-radius: var(--printess-radius);
+	background: #fbfbfc;
+}
+
+.printess-sync__choice > * {
+	display: block;
+}
+
+.printess-sync__choice.is-unavailable {
+	color: var(--printess-muted);
+	background: transparent;
+}
+
+.printess-sync__meta {
+	margin-left: 24px;
+	color: var(--printess-muted);
+	font-size: 12px;
+}
+
+.printess-sync__choice .printess-status {
+	margin-left: 24px;
+	font-size: 12px;
+}
+
+/* A longer explanation than the one-line pills: a box, readable on a greyed-out row. */
+.printess-sync .printess-sync__problem {
+	display: block;
+	margin: 6px 0 2px;
+	padding: 6px 10px;
+	border-radius: var(--printess-radius);
+	line-height: 1.5;
+}
+
+.printess-sync__choice .printess-sync__problem {
+	margin-left: 24px;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-sync .printess-sync__problem p {
+	margin: 0;
+	padding: 0;
+}
+
+.printess-product-panel.woocommerce_options_panel .printess-sync .printess-sync__problem p + p {
+	margin-top: 4px;
+}
+
+.printess-sync__option-title {
+	margin: 0 0 4px;
+	font-weight: 600;
+}
+
+.printess-sync__option p {
+	margin: 0 0 4px;
+}
+
+.printess-sync__toggle {
+	display: block;
+	margin: 2px 0;
+}
+
+/* WooCommerce pads paragraphs for its own rows; in the dialog, text lines up with the checkboxes. */
+.printess-product-panel.woocommerce_options_panel .printess-sync p:not(.printess-status) {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Sits directly above the removal checkboxes it explains. */
+.printess-product-panel.woocommerce_options_panel .printess-sync__hint {
+	margin: 6px 0 2px;
+	padding: 0;
+	color: var(--printess-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.printess-sync__details summary {
+	cursor: pointer;
+}
+
+.printess-sync__details ul {
+	margin: 4px 0 4px 20px;
+	list-style: disc;
+}
+
+.printess-sync__warning {
+	margin: 16px 0 0;
+	padding: 8px 10px;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+.printess-sync__actions {
+	position: sticky;
+	bottom: 0;
+	padding: 12px 0 4px;
+	background: #fff;
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	align-items: center;
+	margin-top: 16px;
+}
+
+.printess-sync__status {
+	margin-right: auto;
+}
+
+/* ------------------------------------------------------------- theme report */
+
+/*
+ * The diagnostic on the Storefront tab. It answers "why doesn't the button show on my
+ * theme", so it is laid out to be read and screenshotted rather than to look clever.
+ */
+.printess-report {
+	margin-top: 8px;
+	padding: 12px;
+	border: 1px solid var(--printess-border);
+	border-radius: var(--printess-radius);
+	background: #fbfbfc;
+}
+
+.printess-report__row {
+	margin: 0 0 6px;
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	flex-wrap: wrap;
+}
+
+.printess-report__label {
+	min-width: 160px;
+	font-weight: 600;
+}
+
+.printess-report__value {
+	color: var(--printess-muted);
+}
+
+.printess-report__products {
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.printess-report__products li {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	flex-wrap: wrap;
+	padding: 3px 0;
+}
+
+/* Step 10: the dropshipping choice. */
+.printess-dropship__warning {
+	margin: 0;
+	padding: 8px 12px;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+/* The mode as wide as the definition picker below it. */
+.printess-dropship select {
+	width: 100%;
+	max-width: 460px;
+}
+
+/*
+ * Step 14: while SlimUi is on, the cards it does not use are hidden. Hidden, not removed: their
+ * fields are still posted, so their stored values survive switching SlimUi off again. The class
+ * is on the body because the variations' merge template cards are in another panel.
+ */
+body.printess-slim-ui-on [data-printess-slim-hide] {
+	display: none !important;
+}
+
+/* Each SlimUi feature's help sits with its own checkbox, not with the next one. */
+[data-printess-slim-features] .printess-field__help {
+	margin-bottom: 12px;
+}

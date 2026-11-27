@@ -1,0 +1,623 @@
+/**
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2026 Printess GmbH & Co. KG
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ *
+ * Modification is permitted under the terms above. Printess GmbH & Co. KG
+ * supports only the official releases of this plugin and does not provide
+ * support for modified copies.
+ */
+
+/*
+ * Storefront styles for the Printess integration.
+ *
+ * Kept to the minimum a theme cannot be expected to provide. The button carries the theme's
+ * own button classes, so its appearance is the theme's business and not styled here.
+ */
+
+/*
+ * The wrapper must not exist as far as layout is concerned.
+ *
+ * WooCommerce floats `.button` left inside `form.cart` and lays the quantity out beside it.
+ * A block-level wrapper around the button breaks that: the float escapes the wrapper, the
+ * wrapper collapses to nothing, and the quantity field ends up in a row of its own at the
+ * wrong height. `display: contents` removes the wrapper's box so the button is laid out as a
+ * direct child of the form, exactly like the add-to-cart button it stands in for. Sibling
+ * selectors are unaffected, because they are about the DOM and not about boxes.
+ */
+.printess-design {
+	display: contents;
+}
+
+/*
+ * A personalizable product shows the personalize button *instead of* add to cart, not next
+ * to it. That swap is done with CSS rather than script so it happens with the page: a button
+ * that appears and then disappears reads as a bug, and on a slow connection the shopper has
+ * time to click the wrong one.
+ *
+ * It is keyed off a sibling relationship rather than a body class because the personalize
+ * markup is rendered inside the add-to-cart form, before the submit button. That scopes the
+ * rule to exactly the form that has a Printess button in it — no page-level state, and
+ * nothing to go stale when a theme renders more than one product form on a page.
+ */
+/*
+ * `--designed`: "Add to cart when the editor closes" is off and a design waits in the form, so
+ * the shop's own button is back for the shopper to add it (W134).
+ */
+.printess-design--is-active:not(.printess-design--designed) ~ .single_add_to_cart_button,
+.printess-design--is-active:not(.printess-design--designed) ~ button[type="submit"],
+.printess-design--is-active:not(.printess-design--designed) ~ input[type="submit"],
+.printess-design--is-active:not(.printess-design--designed) ~ * .single_add_to_cart_button,
+.printess-design--is-active:not(.printess-design--designed) ~ * button[type="submit"] {
+	display: none !important;
+}
+
+/*
+ * The same, for layouts where the personalize markup does not come before the button: the
+ * add-to-cart block splices the hooks it buffers *after* its own content, so there the order
+ * is reversed and no sibling combinator can reach backwards.
+ *
+ * Deliberately its own rule rather than more entries in the list above. One unsupported
+ * selector invalidates an entire comma-separated list, so putting `:has()` in with the others
+ * would take the plain rules down with it on an older browser.
+ */
+form:has(.printess-design--is-active:not(.printess-design--designed)) .single_add_to_cart_button,
+form:has(.printess-design--is-active:not(.printess-design--designed)) button[type="submit"]:not(.printess-design__button),
+form:has(.printess-design--is-active:not(.printess-design--designed)) input[type="submit"] {
+	display: none !important;
+}
+
+/*
+ * Until a variation is chosen there is nothing to personalize, and WooCommerce has disabled
+ * its own add to cart as well. Hidden rather than disabled: a disabled button invites a click
+ * and then does nothing.
+ */
+.printess-design--awaiting-variation:not(.printess-design--is-active) .printess-design__button {
+	display: none;
+}
+
+.printess-design__button {
+	cursor: pointer;
+}
+
+/*
+ * Version 1's ids and classes hidden while the editor is open (W136). The class is only ever
+ * put on by the script while the editor is open, and taken off again when it closes.
+ */
+.printess-hide {
+	display: none !important;
+}
+
+/*
+ * WooCommerce's Add to Cart Form block lays `form.cart` out as a column grid: the quantity in the
+ * first column and `.single_add_to_cart_button` placed in the second. Our button stands in for that
+ * one but cannot wear its class (the rule above would hide it), so it gets the same cell; left to
+ * auto-placement it opens columns of its own and the row falls apart. The wrapper is
+ * `display: contents`, so the button is the grid item.
+ */
+.wp-block-woocommerce-add-to-cart-form form.cart > .printess-design > .printess-design__button,
+.wp-block-woocommerce-add-to-cart-form .variations_button > .printess-design > .printess-design__button {
+	grid-column: 2 / 3;
+	justify-self: start;
+}
+
+.printess-design__noscript {
+	margin: 0.5em 0 0;
+	font-size: 0.875em;
+}
+
+/* The design in the cart, checkout and order lists. */
+.printess-design-thumbnail {
+	object-fit: contain;
+}
+
+/*
+ * The shop's own add-to-cart button, when the sibling rule above could not reach it and the
+ * script had to step in. `!important` is deliberate here: themes routinely set `display:
+ * block` on this button with their own specificity, and losing to that means two add-to-cart
+ * buttons, one of which adds an unpersonalized line.
+ */
+.printess-hidden-add-to-cart {
+	display: none !important;
+}
+
+/*
+ * The cart line edit page (step 05). A document of its own, so nothing here competes with a
+ * theme: a centred status line that the editor covers as soon as it opens, and that says what
+ * went wrong if it does not.
+ */
+body.printess-cart-edit {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: #1e1e1e;
+	background: #fff;
+}
+
+.printess-cart-edit__status {
+	padding: 24px;
+	text-align: center;
+}
+
+/*
+ * Step 11: "Add to basket" under a personalized line of the customer's order view. The theme's
+ * button padding only takes up room on an inline-block, so the cell grows to hold it rather than
+ * the button spilling over the row border.
+ */
+.printess-reorder {
+	margin: 0.5em 0 0;
+	line-height: 1.2;
+}
+
+.printess-reorder .printess-reorder__button {
+	display: inline-block;
+	font-size: 0.875em;
+	line-height: 1.2;
+}
+
+/*
+ * Step 05: "Edit design" on a cart line, as a compact button at the foot of the line's details.
+ *
+ * The link arrives as a line item data row ("Design: Edit design"), the one mechanism every cart
+ * prints (P63). These rules hide that row's label and move it below the variation attributes:
+ *
+ * - Cart, Checkout and Mini-Cart blocks: the plugin's rows and the variation attributes are two
+ *   sibling lists in `.wc-block-components-product-metadata`; the list holding the button goes last.
+ * - Classic cart, mini-cart widget and checkout review: one `dl.variation`, the button already last.
+ *
+ * The colours are the theme's own (`button` / `wp-element-button`); only the size is set here.
+ */
+.wc-block-components-product-metadata:has(.printess-edit-design--button) {
+	display: flex;
+	flex-direction: column;
+}
+
+.wc-block-components-product-metadata > .wc-block-components-product-details:has(.printess-edit-design--button) {
+	order: 10;
+}
+
+.wc-block-components-product-details > span:has(.printess-edit-design--button) {
+	display: block;
+}
+
+.wc-block-components-product-details > span:has(.printess-edit-design--button) > .wc-block-components-product-details__name,
+.wc-block-components-product-details > span:has(+ span .printess-edit-design--button) > span[aria-hidden="true"] {
+	display: none;
+}
+
+/* Classic templates style `dl.variation dt` more specifically than any selector here can match. */
+dl.variation dt:has(+ dd .printess-edit-design--button) {
+	display: none !important;
+}
+
+dl.variation dd:has(.printess-edit-design--button) {
+	float: none;
+	clear: both;
+	display: block;
+	margin: 0;
+}
+
+dl.variation dd:has(.printess-edit-design--button) p {
+	margin: 0;
+}
+
+a.printess-edit-design.printess-edit-design--button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	margin: 0.5em 0 0.25em;
+	padding: 0.45em 0.9em;
+	font-size: 0.875rem;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+/* A pencil, drawn in the button's own text colour. */
+a.printess-edit-design.printess-edit-design--button::before {
+	content: "";
+	flex: none;
+	width: 1em;
+	height: 1em;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") no-repeat center / contain;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* The mini cart's drawer is narrow: the button follows its smaller type. */
+.wc-block-mini-cart__drawer a.printess-edit-design.printess-edit-design--button {
+	font-size: 0.8125rem;
+}
+
+/*
+ * Step 13: "Update your saved design?" over the hidden editor on the resume page. The page
+ * has no theme, so it is styled here in full.
+ */
+
+.printess-update-dialog {
+	width: min(460px, calc(100vw - 32px));
+	padding: 24px;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: #1e1e1e;
+}
+
+.printess-update-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.printess-update-dialog h2 {
+	margin: 0 0 8px;
+	font-size: 1.25rem;
+}
+
+.printess-update-dialog__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 20px 0 0;
+}
+
+.printess-update-dialog button {
+	padding: 10px 16px;
+	border: 1px solid #1e1e1e;
+	border-radius: 4px;
+	background: #fff;
+	color: #1e1e1e;
+	font: inherit;
+	cursor: pointer;
+}
+
+.printess-update-dialog .printess-update-dialog__yes {
+	background: #1e1e1e;
+	color: #fff;
+}
+
+/* Step 13: "Saved designs" in the customer account. Takes the theme's type and buttons. */
+
+.printess-saved [hidden] {
+	display: none !important;
+}
+
+.printess-saved__search input {
+	width: 100%;
+	max-width: 420px;
+}
+
+.printess-saved__product {
+	margin: 0 0 32px;
+}
+
+.printess-saved__product-title a,
+.printess-saved__product-title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.printess-saved__product-title img {
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+}
+
+.printess-saved__designs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.printess-saved__design {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 6px;
+}
+
+.printess-saved__thumb {
+	display: block;
+	aspect-ratio: 1;
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.printess-saved__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.printess-saved__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	overflow-wrap: anywhere;
+}
+
+.printess-saved__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: auto;
+}
+
+/* The theme's buttons, at the size of a card: compact, and "Continue designing" across it. */
+.printess-saved__actions .button {
+	padding: 0.5em 0.9em;
+	font-size: 0.875em;
+	line-height: 1.3;
+}
+
+.printess-saved__actions a.button {
+	flex: 1 1 100%;
+	text-align: center;
+}
+
+.printess-saved__dialog {
+	width: min(420px, calc(100vw - 32px));
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 6px;
+}
+
+.printess-saved__dialog::backdrop {
+	background: rgba(0, 0, 0, 0.4);
+}
+
+.printess-saved__dialog input {
+	width: 100%;
+}
+
+.printess-saved__buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.printess-saved__error {
+	color: #b32d2e;
+}
+
+/*
+ * Step 14: SlimUi on the product page.
+ *
+ * The mount point takes the variant selector's place in the form. Until SlimUi has drawn its
+ * controls it holds a spinner, at a height that keeps the page from jumping much once they
+ * arrive; after that the overlay is gone for good, and SlimUi's busy state shows on the images.
+ */
+.printess-slim {
+	position: relative;
+	width: 100%;
+	flex-basis: 100%;
+	margin: 0 0 1em;
+}
+
+.printess-slim[aria-busy="true"] {
+	min-height: 120px;
+}
+
+.printess-slim__overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(255, 255, 255, 0.6);
+	pointer-events: none;
+	z-index: 2;
+}
+
+.printess-slim__overlay[hidden] {
+	display: none;
+}
+
+.printess-spinner {
+	width: 32px;
+	height: 32px;
+	border: 3px solid rgba(0, 0, 0, 0.15);
+	border-top-color: rgba(0, 0, 0, 0.6);
+	border-radius: 50%;
+	animation: printess-spin 0.8s linear infinite;
+}
+
+@keyframes printess-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.printess-spinner {
+		animation-duration: 3s;
+	}
+}
+
+/*
+ * SlimUi's own preview elements. Off-screen with a real size, never `display: none`: SlimUi
+ * works its render size out from them (P29).
+ */
+.printess-slim__offscreen {
+	position: absolute;
+	left: -10000px;
+	top: 0;
+	width: 800px;
+	height: 800px;
+	overflow: hidden;
+}
+
+.printess-slim__preview {
+	position: relative;
+	width: 800px;
+	height: 800px;
+}
+
+.printess-slim__preview img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+/* No gallery on the page: SlimUi's preview is shown above its controls instead. */
+.printess-slim__preview--inline {
+	width: 100%;
+	height: auto;
+	margin: 0 0 1em;
+}
+
+.printess-slim__preview--inline [data-printess-slim-loader] {
+	display: none;
+}
+
+/* The variant selector SlimUi stands in for, and the shop's variation price it now writes itself. */
+.printess-slim-hidden,
+.printess-slim-form .woocommerce-variation-price {
+	display: none !important;
+}
+
+.printess-slim__add[disabled] {
+	cursor: progress;
+	opacity: 0.6;
+}
+
+.printess-slim__status {
+	flex-basis: 100%;
+	width: 100%;
+	clear: both;
+	margin: 0.5em 0 0;
+	color: #b32d2e;
+}
+
+.printess-slim__status:empty {
+	display: none;
+}
+
+/* Gallery images showing the design. */
+.printess-slim-slide {
+	position: relative;
+}
+
+.printess-slim__overlay--image {
+	background: rgba(255, 255, 255, 0.35);
+}
+
+/* Feature "page buttons": SlimUi's buttons above the gallery, the gallery's own controls gone. */
+.printess-slim-pages {
+	margin: 0 0 0.75em;
+}
+
+.printess-slim-pages:empty {
+	display: none;
+}
+
+.printess-slim-gallery--paged img {
+	object-fit: contain;
+}
+
+/*
+ * Step 14: the SlimUi variant of the edit and reorder page. A document of its own: the preview
+ * beside SlimUi's controls on a wide screen, above them on a narrow one.
+ */
+body.printess-slim-edit {
+	margin: 0;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: #1e1e1e;
+	background: #fff;
+}
+
+.printess-slim-edit__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+	gap: 32px;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 24px;
+}
+
+@media (max-width: 782px) {
+	.printess-slim-edit__layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+		padding: 16px;
+	}
+}
+
+.printess-slim-edit__preview {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 240px;
+	background: #f6f7f7;
+}
+
+.printess-slim-edit__preview img {
+	display: block;
+	max-width: 100%;
+	max-height: 75vh;
+	object-fit: contain;
+}
+
+.printess-slim-edit__title {
+	margin: 0 0 16px;
+	font-size: 1.5em;
+}
+
+.printess-slim-edit__price {
+	margin: 16px 0 0;
+	font-size: 1.25em;
+	font-weight: 600;
+}
+
+.printess-slim-edit__price:empty {
+	display: none;
+}
+
+.printess-slim-edit__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 24px 0 0;
+}
+
+.printess-slim-edit__save {
+	padding: 0.7em 1.4em;
+	border: 0;
+	border-radius: 4px;
+	font: inherit;
+	color: #fff;
+	background: #1e1e1e;
+	cursor: pointer;
+}
+
+.printess-slim-edit__save[disabled] {
+	cursor: progress;
+	opacity: 0.6;
+}

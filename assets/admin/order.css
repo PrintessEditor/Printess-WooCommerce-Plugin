@@ -1,0 +1,172 @@
+/**
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2026 Printess GmbH & Co. KG
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ *
+ * Modification is permitted under the terms above. Printess GmbH & Co. KG
+ * supports only the official releases of this plugin and does not provide
+ * support for modified copies.
+ */
+
+/*
+ * The Printess panel under an order line.
+ *
+ * Deliberately plain: it sits inside WooCommerce's own order items table, so it borrows that
+ * screen's typography and only lays out its own parts.
+ */
+
+.printess-order-line {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	margin: 8px 0 4px;
+	padding: 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+/*
+ * The panel shows and hides its actions with the `hidden` attribute. WordPress styles every
+ * `.button` as `display: inline-block`, which beats the browser's own `[hidden]` rule, so
+ * without this a hidden button stays on screen.
+ */
+.printess-order-line [hidden] {
+	display: none !important;
+}
+
+.printess-order-line__thumb img {
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+	border: 1px solid #dcdcde;
+	border-radius: 3px;
+	background: #f6f7f7;
+}
+
+.printess-order-line__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.printess-order-line__body p {
+	margin: 0 0 6px;
+}
+
+/* The save token is long and must not stretch the order table. */
+.printess-order-line__token code {
+	font-size: 11px;
+	word-break: break-all;
+}
+
+.printess-order-line__error {
+	color: #b32d2e;
+}
+
+.printess-order-line__files a {
+	margin-right: 10px;
+}
+
+.printess-order-line__busy {
+	color: #646970;
+	font-style: italic;
+}
+
+.printess-status {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 9px;
+	background: #f0f0f1;
+	font-size: 12px;
+}
+
+.printess-status--ok {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.printess-status--warn {
+	background: #fcf9e8;
+	color: #5c4400;
+}
+
+.printess-status--error {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* Step 10: a dropship line waiting for approval, approved on its own, ships on its own. */
+.printess-order-line__note {
+	padding: 6px 10px;
+	border-left: 4px solid #72aee6;
+	background: #f0f6fc;
+}
+
+/* "Produce again": the question before a line that reached a dropshipper is produced again. */
+
+.printess-reproduce {
+	width: min(560px, calc(100vw - 32px));
+	padding: 20px 24px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.printess-reproduce::backdrop {
+	background: rgba(0, 0, 0, 0.4);
+}
+
+.printess-reproduce [hidden] {
+	display: none !important;
+}
+
+.printess-reproduce h2 {
+	margin: 0 0 8px;
+}
+
+.printess-reproduce fieldset {
+	margin: 16px 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.printess-reproduce legend,
+.printess-reproduce__label {
+	display: block;
+	margin: 16px 0 6px;
+	font-weight: 600;
+}
+
+.printess-reproduce fieldset label {
+	display: block;
+	margin: 4px 0;
+}
+
+.printess-reproduce__error {
+	color: #b32d2e;
+}
+
+.printess-reproduce__buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 20px 0 0;
+}
